@@ -134,6 +134,8 @@ footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;ma
 <footer style="text-align:center;padding:22px 16px;font-size:12px">❤️ Shree Chaat Corner • Chennai<br><span style="display:block;margin-top:6px">Thank you for choosing us!</span></footer>
 <script>
 
+// Remove any accidentally displayed newline marker from the brand tagline.
+document.querySelector(".brand-chip")?.replaceChildren(document.createTextNode((document.querySelector(".brand-chip")?.textContent||"").replace(/[\\/]+n/gi,"").trim()));
 const SHOP_WHATSAPP="918428656328";
 const TRACK_URL="https://shreechaatcorner.github.io/shree-chaat-corner/";
 const ADMIN_URL=TRACK_URL+"?admin=1";
