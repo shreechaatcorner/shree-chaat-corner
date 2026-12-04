@@ -6,27 +6,62 @@
 <meta name="theme-color" content="#6d28d9">
 <title>Shree Chaat Corner — Owner App</title>
 <style>
-:root{--g:#6d28d9;--o:#8b5cf6;--bg:#faf7ff;--ink:#202035;--line:#ddd6fe;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
-header{background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;padding:18px 16px}
-.wrap{max-width:1000px;margin:auto;padding:0 14px}h1{font-size:22px;margin:0}header p{margin:6px 0 0;color:#e4f4e8;font-size:13px}
-main{padding:16px 0 40px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #00000006}
-h2{font-size:18px;margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
-label{font-size:12px;font-weight:bold;display:block;margin:9px 0 5px}
-input,select,textarea{font:inherit;width:100%;padding:11px;border:1px solid #ccd7cc;border-radius:9px;background:white}
-button{font:inherit;border:0;border-radius:9px;padding:10px 12px;cursor:pointer;font-weight:bold}
-.primary{background:var(--g);color:#fff}.secondary{background:#fff0d9;color:#704000}.danger{background:#fee4e2;color:var(--red)}.muted{font-size:12px;color:#647064;line-height:1.5}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.tab{background:#e8eee7;color:#24452c}.tab.active{background:var(--g);color:white}
-.hidden{display:none!important}.notice{padding:10px;border-radius:9px;background:#fff4df;margin:8px 0;font-size:13px;line-height:1.5}
-.item,.order{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
-.itemtop{display:flex;align-items:center;gap:10px}.thumb{width:64px;height:64px;object-fit:cover;border-radius:9px;background:#f0f2ed}.iteminfo{flex:1;min-width:0}.iteminfo strong{display:block}.iteminfo small{color:#687368}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#fff0d9;font-size:12px;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f0f6ef;padding:13px;border-radius:12px}.stat strong{font-size:23px;display:block;color:var(--g)}
-@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.row>*{min-width:100%}}
+:root{--red:#b91c1c;--deep:#7f1d1d;--orange:#f97316;--gold:#fbbf24;--cream:#fff8e8;--ink:#292524;--muted:#78716c;--line:#fed7aa;--soft:#fff7ed}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fff7ed 0%,#fffaf0 45%,#fff 100%);color:var(--ink);font:15px Arial,sans-serif}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#991b1b 0%,#dc2626 55%,#f97316 100%);color:#fff;padding:25px 16px 24px;box-shadow:0 7px 22px #7f1d1d24;border-radius:0 0 26px 26px}
+header:before,header:after{content:"✦";position:absolute;color:#fde68a;font-size:34px;opacity:.75}
+header:before{left:18px;top:14px}header:after{right:20px;bottom:13px}
+.wrap{max-width:1000px;margin:auto;padding:0 14px}
+header .wrap{position:relative;z-index:1}
+.brand-chip{display:inline-block;background:#fff2cc;color:#7f1d1d;padding:6px 13px;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:1.3px;margin-bottom:9px;box-shadow:0 3px 8px #7f1d1d25}
+h1{font-size:clamp(25px,5vw,34px);margin:0;font-weight:900;letter-spacing:.1px;text-shadow:0 3px 0 #7f1d1d}
+header p{margin:7px 0 0;color:#ffedd5;font-size:13px;line-height:1.5}
+main{padding:18px 0 42px}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:14px;box-shadow:0 6px 18px #7c2d1210}
+h2{font-size:19px;color:#991b1b;margin:0 0 13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1;min-width:130px}
+label{font-size:12px;font-weight:800;display:block;margin:10px 0 6px;color:#7c2d12}
+input,select,textarea{font:inherit;width:100%;padding:12px 13px;border:1px solid #fdba74;border-radius:12px;background:#fffdf8;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#ea580c;box-shadow:0 0 0 3px #fb923c25}
+input[type=file]{padding:9px}input[type=checkbox]{accent-color:#b91c1c}
+button{font:inherit;border:0;border-radius:12px;padding:11px 15px;cursor:pointer;font-weight:800;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;box-shadow:0 4px 10px #b91c1c25}
+.secondary{background:#fff0d9;color:#7c2d12;border:1px solid #fed7aa}
+.danger{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+.muted{font-size:12px;color:var(--muted);line-height:1.55}
+nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 14px;padding:9px;background:#fffdf8;border:1px solid #fed7aa;border-radius:16px;box-shadow:0 4px 12px #7f1d1d0c;position:sticky;top:6px;z-index:8}
+.tab{flex:1 0 auto;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;padding:11px 14px;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,#b91c1c,#ea580c);color:white;border-color:transparent;box-shadow:0 4px 10px #b91c1c25}
+.hidden{display:none!important}
+.notice{padding:12px 14px;border-radius:13px;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fdba74;margin:10px 0;font-size:13px;line-height:1.55;color:#7c2d12}
+.item,.order{border:1px solid #fed7aa;border-radius:16px;padding:13px;margin:10px 0;background:linear-gradient(160deg,#fff 0%,#fffaf0 100%);box-shadow:0 4px 12px #7c2d1209}
+.itemtop{display:flex;align-items:center;gap:12px}.thumb{width:68px;height:68px;object-fit:cover;border-radius:13px;background:#ffedd5;border:1px solid #fed7aa}
+.iteminfo{flex:1;min-width:0}.iteminfo strong{display:block;color:#431407;font-size:15px;margin-bottom:4px}.iteminfo small{color:#78716c;line-height:1.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:0 0 auto}
+.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#ffedd5;color:#9a3412;font-size:12px;font-weight:900;border:1px solid #fed7aa}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:linear-gradient(145deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;padding:15px;border-radius:16px;min-width:0}
+.stat strong{font-size:clamp(22px,4vw,29px);display:block;color:#b91c1c;margin-bottom:4px}
+.stat span{font-size:12px;color:#7c2d12;font-weight:800}
+#dashboard{background:linear-gradient(145deg,#fff 0%,#fffaf0 100%)}
+#dashboard h2:before{content:"✦ ";color:#f97316}
+#loginCard{max-width:520px;margin:25px auto 0;border-radius:22px;padding:22px;box-shadow:0 12px 30px #7c2d1218}
+#loginCard h2{font-size:22px}
+#loginBtn{width:100%;padding:13px}
+#menuList,#ordersList{margin-top:10px}
+.order p{margin:9px 0;line-height:1.45}
+.order label{margin-top:12px}
+.order .row{align-items:center}
+.order .row select{min-width:160px}
+code{background:#fff0d9;color:#9a3412;padding:2px 5px;border-radius:5px}
+@media(hover:hover){button:hover{filter:brightness(1.04);transform:translateY(-1px)}.item:hover,.order:hover{box-shadow:0 8px 18px #7c2d1215}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row>*{min-width:100%}.wrap{padding-left:12px;padding-right:12px}.card{padding:14px}.actions button{flex:1 1 auto}.itemtop{align-items:flex-start}.thumb{width:60px;height:60px}nav{top:4px}.tab{padding:10px 12px;font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Shree Chaat Corner</h1><p>Owner Control Panel · Menu · Orders</p></div></header>
+<header><div class="wrap"><div class="brand-chip">TASTE • HAPPINESS • TOGETHER</div><h1>🥗 Shree Chaat Corner</h1><p>Owner Dashboard · Manage Menu · Track Orders</p></div></header>
 <main class="wrap">
 <section id="loginCard" class="card">
 <h2>Owner Login</h2><p class="muted">Sign in using the owner email/password created in Firebase Authentication. Do not share these credentials.</p>
