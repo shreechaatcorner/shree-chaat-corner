@@ -95,7 +95,7 @@ footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;ma
 <div id="cart">Cart is empty.</div><h3>Items total: ₹<span id="grand">0</span></h3>
 <label for="customer">Your Name *</label><input id="customer" placeholder="Enter your name" autocomplete="name">
 <label for="phone">Mobile Number *</label><input id="phone" type="tel" inputmode="tel" placeholder="10-digit mobile number">
-<label for="orderType">Order Type</label><select id="orderType"><option value="Takeaway">Store Pickup Only</option></select><p class="small">Online orders are for store pickup only. Home delivery is not available.</p>
+<label for="orderType">Order Type</label><select id="orderType"><option value="Store Pickup">Store Pickup Only</option></select><p class="small">Online orders are for store pickup only. Home delivery is not available.</p>
 <div id="deliveryFields" style="display:none">
 <label for="customerAddress">Delivery Address *</label><textarea id="customerAddress" placeholder="House number, street, area"></textarea>
 <button class="btn green" onclick="getLocation()">📍 Use Current Location</button><div id="locStatus" class="small"></div>
@@ -219,8 +219,8 @@ function renderMenu(){
 }
 function getPackingCharge(){return items.reduce((sum,i)=>sum+(PACKING_ITEM_IDS.includes(i.id)?(cart[i.id]||0)*PACKING_PER_QTY:0),0);}
 function calc(){
- const subtotal=items.reduce((sum,i)=>sum+i.p*(cart[i.id]||0),0),packing=getPackingCharge(),distance=Number($("distance").value);
- const delivery=$("orderType").value==="Home Delivery"?Math.max(0,Number.isFinite(distance)?distance:0)*10:0;
+ const subtotal=items.reduce((sum,i)=>sum+i.p*(cart[i.id]||0),0),packing=getPackingCharge();
+ const delivery=0;
  return {subtotal,delivery,packing,total:subtotal+delivery+packing};
 }
 function renderCart(){
@@ -243,12 +243,11 @@ function renderHistory(){
  $("historyList").innerHTML=arr.length?arr.map(o=>`<div class="card"><b>Order ID:</b> ${escapeHtml(o.id)}<br><b>Total:</b> ₹${money(o.total)}<br><b>Status:</b> <span class="status">${escapeHtml(o.status||"Order Placed")}</span><br><span class="small">${escapeHtml(o.date||"")}</span><br><button class="btn" onclick="document.getElementById('trackIdInput').value='${escapeHtml(o.id)}';trackOrderLive()">Track</button></div>`).join(""):"No orders on this device yet.";
 }
 window.placeOrder=async()=>{
- const name=$("customer").value.trim(),phone=$("phone").value.trim(),type=$("orderType").value,address=$("customerAddress").value.trim(),chosen=items.filter(i=>cart[i.id]>0),distance=Number($("distance").value);
+ const name=$("customer").value.trim(),phone=$("phone").value.trim(),type=$("orderType").value,address="",chosen=items.filter(i=>cart[i.id]>0),distance=0;
  if(!name||!phone)return alert("Enter your name and mobile number.");
  if(!/^[0-9+\-\s()]{10,18}$/.test(phone))return alert("Enter a valid mobile number.");
  if(!chosen.length)return alert("Your cart is empty.");
- if(type==="Home Delivery"&&!address)return alert("Enter your delivery address.");
- if(type==="Home Delivery"&&(!Number.isFinite(distance)||distance<0))return alert("Enter a valid delivery distance.");
+ 
  const c=calc(),orderItems=chosen.map(i=>{const qty=cart[i.id],packing=PACKING_ITEM_IDS.includes(i.id)?qty*PACKING_PER_QTY:0;return {id:i.id,name:i.n,price:i.p,qty,packing};}),notes=$("notes").value.trim();
  const order={name,phone,type,address,distance:type==="Home Delivery"?distance:0,items:orderItems,subtotal:c.subtotal,delivery:c.delivery,packing:c.packing,total:c.total,notes,status:"Order Placed",createdAt:new Date().toISOString()};
  let orderId=String(Date.now()),savedToFirebase=false;
