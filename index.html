@@ -3,36 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6d28d9">
+<meta name="theme-color" content="#b91c1c">
 <link rel="manifest" href="./manifest.json">
 <title>Shree Chaat Corner</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#faf7ff;color:#292524}
-header{background:linear-gradient(135deg,#7c3aed,#4c1d95);color:white;text-align:center;padding:18px 10px}
-header h1{margin:5px}
-header p{margin:7px;font-size:13px}
-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px #0001}
-nav button{flex:1 0 auto;border:0;border-radius:20px;background:#ede9fe;padding:10px;color:#5b21b6;font-weight:bold;cursor:pointer}
-nav button.active{background:#6d28d9;color:white}
-main{max-width:900px;margin:auto;padding:12px}
-.page{display:none}
-.page.active{display:block}
-.card,.panel{background:white;border:1px solid #ddd6fe;border-radius:12px;padding:14px;margin:10px 0}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.item-name{font-weight:bold;font-size:16px}
-.price{color:#6d28d9;font-weight:bold;margin-top:8px}
-.btn{border:0;border-radius:8px;padding:11px 14px;background:#6d28d9;color:white;font-weight:bold;cursor:pointer;margin:4px 2px}
-.btn.green{background:#16803c}
+:root{--red:#b91c1c;--deep:#7f1d1d;--orange:#f97316;--gold:#fbbf24;--cream:#fff8e8;--ink:#292524;--muted:#78716c}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#fff7ed 0%,#fffaf0 42%,#fff 100%);color:var(--ink)}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#991b1b 0%,#dc2626 52%,#f97316 100%);color:white;text-align:center;padding:25px 14px 22px;border-radius:0 0 26px 26px;box-shadow:0 7px 20px #7f1d1d30}
+header:before,header:after{content:"✦";position:absolute;color:#fde68a;font-size:34px;opacity:.8}
+header:before{left:18px;top:18px}header:after{right:20px;bottom:18px}
+header h1{margin:4px 0;font-size:clamp(27px,6vw,39px);font-weight:900;letter-spacing:.2px;text-shadow:0 3px 0 #7f1d1d}
+header p{margin:8px auto;font-size:13px;line-height:1.5;max-width:520px}
+header p:nth-of-type(1){color:#ffedb0;font-weight:bold;font-size:15px}
+nav{display:flex;gap:7px;padding:10px 9px;background:#fffdf8;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #7f1d1d18;overflow-x:auto}
+nav button{flex:1 0 auto;border:1px solid #fed7aa;border-radius:14px;background:#fff7ed;padding:10px 13px;color:#9a3412;font-weight:bold;cursor:pointer;white-space:nowrap;transition:.2s}
+nav button.active{background:linear-gradient(135deg,#b91c1c,#ea580c);color:white;border-color:transparent;box-shadow:0 4px 10px #b91c1c30}
+main{max-width:900px;margin:auto;padding:14px}
+.page{display:none}.page.active{display:block;animation:pageIn .25s ease}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+h2{color:#991b1b;margin:12px 2px}
+h3{color:#9a3412}
+.card,.panel{background:#fff;border:1px solid #fed7aa;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 5px 16px #7c2d1210}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menu .card{margin:0;padding:13px;border-radius:17px;background:linear-gradient(160deg,#fff 0%,#fffaf0 100%);border:1px solid #fed7aa;min-width:0}
+.menu .card>div:first-child{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#ffedd5;font-size:30px!important;margin-bottom:9px}
+.item-name{font-weight:800;font-size:15px;line-height:1.3;min-height:38px;color:#431407}
+.price{color:#b91c1c;font-weight:900;margin:8px 0;font-size:17px}
+.btn{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:white;font-weight:bold;cursor:pointer;margin:4px 2px;box-shadow:0 3px 8px #b91c1c20}
+.btn.green{background:linear-gradient(135deg,#15803d,#16a34a)}
 .btn.gray{background:#57534e}
-input,textarea,select{width:100%;padding:12px;border:1px solid #d6d3d1;border-radius:8px;margin:6px 0 12px;font:inherit}
-label{font-weight:bold;font-size:14px}
-.small{font-size:12px;color:#78716c;line-height:1.5}
-.status{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:20px;padding:6px 10px;font-weight:bold;font-size:13px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #fdba74;border-radius:12px;margin:6px 0 12px;font:inherit;background:#fffdf8}
+input:focus,textarea:focus,select:focus{outline:2px solid #fb923c;border-color:#ea580c}
+label{font-weight:800;font-size:14px;color:#7c2d12}
+.small{font-size:12px;color:var(--muted);line-height:1.55}
+.status{display:inline-block;background:#ffedd5;color:#9a3412;border-radius:20px;padding:6px 10px;font-weight:bold;font-size:13px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-a{color:#6d28d9;overflow-wrap:anywhere}
+a{color:#b91c1c;overflow-wrap:anywhere}
 .menu-photo{width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px}
-@media(max-width:380px){.menu{grid-template-columns:1fr}.row{grid-template-columns:1fr}nav button{font-size:12px}}
+.hero-card{position:relative;overflow:hidden;text-align:center!important;background:linear-gradient(135deg,#7f1d1d,#b91c1c 58%,#f97316)!important;color:white;border:0;border-radius:22px;padding:25px 18px;box-shadow:0 9px 22px #991b1b30}
+.hero-card h2{color:#fff7ed;font-size:26px;margin:5px 0 9px}
+.hero-card p{color:#ffedd5;line-height:1.55}
+.hero-card .btn{background:#fbbf24;color:#7f1d1d;box-shadow:none;font-size:15px;padding:13px 20px}
+.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.feature{background:#fff;border:1px solid #fed7aa;border-radius:14px;text-align:center;padding:12px 5px;font-size:12px;font-weight:bold;color:#9a3412}
+.feature b{display:block;font-size:23px;margin-bottom:5px}
+.section-kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#ea580c;font-weight:900}
+footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;margin-top:18px}
+@media(max-width:380px){.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.menu .card{padding:10px}.item-name{font-size:14px}.row{grid-template-columns:1fr}nav button{font-size:12px;padding:9px 11px}.feature{font-size:10px}}
+@media(min-width:650px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -52,23 +71,31 @@ a{color:#6d28d9;overflow-wrap:anywhere}
 </nav>
 <main>
 <section id="home" class="page active">
-<div class="card" style="text-align:center;background:#ede9fe">
-<h2>Welcome to Shree Chaat Corner!</h2><p>Fresh chaat, snacks, sandwiches and meals at affordable prices.</p>
-<button class="btn" onclick="showPage('menuPage')">Explore Menu</button>
+<div class="card hero-card">
+<div class="section-kicker" style="color:#fed7aa">WELCOME • FRESHLY SERVED</div>
+<h2>Shree Chaat Corner</h2>
+<p>Chatpata chaat, crispy snacks, tasty sandwiches & filling parathas — made to make your day delicious!</p>
+<button class="btn" onclick="showPage('menuPage')">🍽️ Explore Our Menu</button>
 </div>
-<div class="panel"><h3>📦 Track Your Order</h3><p>Enter your Order ID to check your latest order status.</p><button class="btn" onclick="openTracking()">Track My Order</button></div>
-<div class="panel"><h3>🛍️ Easy Ordering</h3><p>Select items, add your details and place your order through WhatsApp.</p></div>
+<div class="feature-strip">
+<div class="feature"><b>🥗</b>Fresh & Tasty</div>
+<div class="feature"><b>❤️</b>Made with Care</div>
+<div class="feature"><b>🛍️</b>Store Pickup</div>
+</div>
+<div class="panel"><div class="section-kicker">ORDER WITH EASE</div><h3>🛒 Ready for something tasty?</h3><p>Choose your favourites, add them to your cart and send your order directly on WhatsApp.</p><button class="btn green" style="width:100%" onclick="showPage('menuPage')">Start Your Order</button></div>
+<div class="panel"><h3>📦 Track Your Order</h3><p>Already placed an order? Check its latest status with your Order ID.</p><button class="btn" onclick="openTracking()">Track My Order</button></div>
+<div class="panel"><h3>📍 Visit Our Store</h3><p>No.10, 12th St, Saraswathi Nagar, Ambedkar Nagar, Tirvottiyur, Chennai 600019</p><p class="small">Online Order • Store Pickup Only</p><a href="https://wa.me/918428656328" target="_blank" rel="noopener">WhatsApp: 8428656328</a></div>
 </section>
 <section id="menuPage" class="page">
 <h2>🍽️ Our Menu</h2><p class="small">Menu and availability are synced from Shree Chaat Corner.</p>
-<div id="menuSyncStatus" class="small">Loading menu…</div><label for="menuSearch">Search menu</label><input id="menuSearch" type="search" placeholder="Search Pani Puri, Cool Drink…" oninput="renderMenu()"><label for="menuCategory">Filter by category</label><select id="menuCategory" onchange="renderMenu()"><option value="All">All items</option><option value="Chaat">Chaat</option><option value="Snacks">Snacks</option><option value="Sandwiches">Sandwiches</option><option value="Dinner">Meals & Paratha</option><option value="Drinks">Cool Drinks & Water</option><option value="Other">Other</option></select><div id="menu" class="menu"></div>
+<div id="menuSyncStatus" class="small">Loading menu…</div><label for="menuSearch">Search menu</label><input id="menuSearch" type="search" placeholder="Search your favourite item…" oninput="renderMenu()"><label for="menuCategory">Filter by category</label><select id="menuCategory" onchange="renderMenu()"><option value="All">All items</option><option value="Chaat">Chaat</option><option value="Snacks">Snacks</option><option value="Sandwiches">Sandwiches</option><option value="Dinner">Meals & Paratha</option><option value="Drinks">Cool Drinks & Water</option><option value="Other">Other</option></select><div id="menu" class="menu"></div>
 </section>
 <section id="cartPage" class="page">
 <h2>🛒 Checkout</h2><div class="panel">
 <div id="cart">Cart is empty.</div><h3>Items total: ₹<span id="grand">0</span></h3>
 <label for="customer">Your Name *</label><input id="customer" placeholder="Enter your name" autocomplete="name">
 <label for="phone">Mobile Number *</label><input id="phone" type="tel" inputmode="tel" placeholder="10-digit mobile number">
-<label for="orderType">Order Type</label><select id="orderType" onchange="toggleDelivery()"><option value="Takeaway">Takeaway</option><option value="Home Delivery">Home Delivery</option></select>
+<label for="orderType">Order Type</label><select id="orderType"><option value="Takeaway">Store Pickup Only</option></select><p class="small">Online orders are for store pickup only. Home delivery is not available.</p>
 <div id="deliveryFields" style="display:none">
 <label for="customerAddress">Delivery Address *</label><textarea id="customerAddress" placeholder="House number, street, area"></textarea>
 <button class="btn green" onclick="getLocation()">📍 Use Current Location</button><div id="locStatus" class="small"></div>
@@ -90,7 +117,7 @@ a{color:#6d28d9;overflow-wrap:anywhere}
 </div></section>
 <section id="aboutPage" class="page"><div class="panel"><h2>About Us</h2><p>Shree Chaat Corner serves chaat, snacks, sandwiches and meal options with care and at affordable prices.</p><h3>Our Address</h3><p>No.10, 12th St, Saraswathi Nagar, Ambedkar Nagar, Tirvottiyur, Chennai 600019</p><p>Contact: <a href="https://wa.me/918428656328">WhatsApp 8428656328</a></p></div></section>
 </main>
-<footer style="text-align:center;padding:20px;font-size:12px;color:#78716c">Shree Chaat Corner • Chennai</footer>
+<footer style="text-align:center;padding:22px 16px;font-size:12px">❤️ Shree Chaat Corner • Chennai<br><span style="display:block;margin-top:6px">Thank you for choosing us!</span></footer>
 <script>
 
 const SHOP_WHATSAPP="918428656328";
@@ -157,7 +184,7 @@ function loadMenuFromOwner(){
    return {id,key,n:String(raw.name||fallback?.n||"Menu Item"),p:Number.isFinite(Number(raw.price))?Number(raw.price):(fallback?.p||0),category:raw.category||fallback?.category||"",available:raw.available!==false,emoji:raw.emoji||fallback?.emoji||"🍽️",photoUrl:typeof raw.photoUrl==="string"?raw.photoUrl:""};
   });
   items=newItems.filter(i=>i.available);
-  $("menuSyncStatus").textContent=items.length?"Menu synced from Owner App.":"All menu items are currently unavailable.";
+  $("menuSyncStatus").textContent=items.length?"✓ Menu updated from Shree Chaat Corner.":"All menu items are currently unavailable.";
   const activeIds=new Set(items.map(i=>i.id));
   Object.keys(cart).forEach(id=>{if(!activeIds.has(Number(id)))delete cart[id];});
   renderMenu();renderCart();
