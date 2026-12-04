@@ -3,66 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b91c1c">
+<meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="./manifest.json">
 <title>Shree Chaat Corner</title>
 <style>
 *{box-sizing:border-box}
-:root{--red:#b91c1c;--deep:#7f1d1d;--orange:#f97316;--gold:#fbbf24;--cream:#fff8e8;--ink:#292524;--muted:#78716c}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#fff7ed 0%,#fffaf0 42%,#fff 100%);color:var(--ink)}
-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#991b1b 0%,#dc2626 52%,#f97316 100%);color:white;text-align:center;padding:25px 14px 22px;border-radius:0 0 26px 26px;box-shadow:0 7px 20px #7f1d1d30}
-header:before,header:after{content:"✦";position:absolute;color:#fde68a;font-size:34px;opacity:.8}
+:root{--red:#0f766e;--deep:#083f3e;--orange:#fb7185;--gold:#f4c95d;--cream:#f3faf7;--ink:#183332;--muted:#607875}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#effaf6 0%,#f7fcfa 42%,#ffffff 100%);color:var(--ink)}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#115e59 0%,#0d9488 52%,#fb7185 100%);color:white;text-align:center;padding:25px 14px 22px;border-radius:0 0 26px 26px;box-shadow:0 7px 20px #083f3e30}
+header:before,header:after{content:"✦";position:absolute;color:#ffe2a8;font-size:34px;opacity:.8}
 header:before{left:18px;top:18px}header:after{right:20px;bottom:18px}
-header h1{margin:4px 0;font-size:clamp(27px,6vw,39px);font-weight:900;letter-spacing:.2px;text-shadow:0 3px 0 #7f1d1d}
-header .brand-chip{display:inline-block;background:#fff2cc;color:#7f1d1d;padding:6px 13px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:1.2px;margin-bottom:8px;box-shadow:0 3px 8px #7f1d1d25}
-header .address-line{background:#7f1d1d35;border:1px solid #ffffff45;border-radius:12px;padding:8px 12px;display:inline-block}
+header h1{margin:4px 0;font-size:clamp(27px,6vw,39px);font-weight:900;letter-spacing:.2px;text-shadow:0 3px 0 #083f3e}
+header .brand-chip{display:inline-block;background:#d9f4ec;color:#083f3e;padding:6px 13px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:1.2px;margin-bottom:8px;box-shadow:0 3px 8px #083f3e25}
+header .address-line{background:#083f3e35;border:1px solid #fffffffff45;border-radius:12px;padding:8px 12px;display:inline-block}
 .btn{transition:transform .18s ease,filter .18s ease}
 .btn:active{transform:scale(.97)}
-@media(hover:hover){.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}.menu .card:hover{transform:translateY(-3px);box-shadow:0 10px 20px #7c2d1218}}
+@media(hover:hover){.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}.menu .card:hover{transform:translateY(-3px);box-shadow:0 10px 20px #245a5418}}
 .menu .card{transition:transform .18s ease,box-shadow .18s ease}
-.home-highlight{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fdba74;border-radius:18px;padding:14px;margin:12px 0;color:#7c2d12}
-.home-highlight strong{color:#991b1b}
-.menu-intro{background:#fff7ed;border:1px dashed #fb923c;border-radius:14px;padding:12px;margin:10px 0 14px;color:#9a3412;font-size:13px;line-height:1.5}
-.cart-empty{background:#fff7ed;border-radius:14px;padding:18px;text-align:center;color:#9a3412}
-.checkout-total{background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:white;border-radius:16px;padding:14px;margin:14px 0}
+.home-highlight{background:linear-gradient(135deg,#effaf6,#d9f4ec);border:1px solid #9ed8ca;border-radius:18px;padding:14px;margin:12px 0;color:#245a54}
+.home-highlight strong{color:#115e59}
+.menu-intro{background:#effaf6;border:1px dashed #fb7185;border-radius:14px;padding:12px;margin:10px 0 14px;color:#0f766e;font-size:13px;line-height:1.5}
+.cart-empty{background:#effaf6;border-radius:14px;padding:18px;text-align:center;color:#0f766e}
+.checkout-total{background:linear-gradient(135deg,#083f3e,#0f766e);color:white;border-radius:16px;padding:14px;margin:14px 0}
 .checkout-total h3,.checkout-total p{color:white;margin:6px 0}
-.nav-cart-dot{display:inline-block;background:#fbbf24;color:#7f1d1d;border-radius:20px;padding:1px 6px;margin-left:3px;font-size:11px}
+.nav-cart-dot{display:inline-block;background:#f4c95d;color:#083f3e;border-radius:20px;padding:1px 6px;margin-left:3px;font-size:11px}
 header p{margin:8px auto;font-size:13px;line-height:1.5;max-width:520px}
-header p:nth-of-type(1){color:#ffedb0;font-weight:bold;font-size:15px}
-nav{display:flex;gap:7px;padding:10px 9px;background:#fffdf8;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #7f1d1d18;overflow-x:auto}
-nav button{flex:1 0 auto;border:1px solid #fed7aa;border-radius:14px;background:#fff7ed;padding:10px 13px;color:#9a3412;font-weight:bold;cursor:pointer;white-space:nowrap;transition:.2s}
-nav button.active{background:linear-gradient(135deg,#b91c1c,#ea580c);color:white;border-color:transparent;box-shadow:0 4px 10px #b91c1c30}
+header p:nth-of-type(1){color:#d9f4ec;font-weight:bold;font-size:15px}
+nav{display:flex;gap:7px;padding:10px 9px;background:#f8fcfa;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #083f3e18;overflow-x:auto}
+nav button{flex:1 0 auto;border:1px solid #c8e8df;border-radius:14px;background:#effaf6;padding:10px 13px;color:#0f766e;font-weight:bold;cursor:pointer;white-space:nowrap;transition:.2s}
+nav button.active{background:linear-gradient(135deg,#0f766e,#fb7185);color:white;border-color:transparent;box-shadow:0 4px 10px #0f766e30}
 main{max-width:900px;margin:auto;padding:14px}
 .page{display:none}.page.active{display:block;animation:pageIn .25s ease}
 @keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
-h2{color:#991b1b;margin:12px 2px}
-h3{color:#9a3412}
-.card,.panel{background:#fff;border:1px solid #fed7aa;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 5px 16px #7c2d1210}
+h2{color:#115e59;margin:12px 2px}
+h3{color:#0f766e}
+.card,.panel{background:#ffffff;border:1px solid #c8e8df;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 5px 16px #245a5410}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.menu .card{margin:0;padding:13px;border-radius:17px;background:linear-gradient(160deg,#fff 0%,#fffaf0 100%);border:1px solid #fed7aa;min-width:0}
-.menu .card>div:first-child{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#ffedd5;font-size:30px!important;margin-bottom:9px}
-.item-name{font-weight:800;font-size:15px;line-height:1.3;min-height:38px;color:#431407}
-.price{color:#b91c1c;font-weight:900;margin:8px 0;font-size:17px}
-.btn{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#b91c1c,#ea580c);color:white;font-weight:bold;cursor:pointer;margin:4px 2px;box-shadow:0 3px 8px #b91c1c20}
-.btn.green{background:linear-gradient(135deg,#15803d,#16a34a)}
-.btn.gray{background:#57534e}
-input,textarea,select{width:100%;padding:13px;border:1px solid #fdba74;border-radius:12px;margin:6px 0 12px;font:inherit;background:#fffdf8}
-input:focus,textarea:focus,select:focus{outline:2px solid #fb923c;border-color:#ea580c}
-label{font-weight:800;font-size:14px;color:#7c2d12}
+.menu .card{margin:0;padding:13px;border-radius:17px;background:linear-gradient(160deg,#ffffff 0%,#f7fcfa 100%);border:1px solid #c8e8df;min-width:0}
+.menu .card>div:first-child{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#d9f4ec;font-size:30px!important;margin-bottom:9px}
+.item-name{font-weight:800;font-size:15px;line-height:1.3;min-height:38px;color:#123d3a}
+.price{color:#0f766e;font-weight:900;margin:8px 0;font-size:17px}
+.btn{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#0f766e,#fb7185);color:white;font-weight:bold;cursor:pointer;margin:4px 2px;box-shadow:0 3px 8px #0f766e20}
+.btn.green{background:linear-gradient(135deg,#0f766e,#0d9488)}
+.btn.gray{background:#47615e}
+input,textarea,select{width:100%;padding:13px;border:1px solid #9ed8ca;border-radius:12px;margin:6px 0 12px;font:inherit;background:#f8fcfa}
+input:focus,textarea:focus,select:focus{outline:2px solid #fb7185;border-color:#fb7185}
+label{font-weight:800;font-size:14px;color:#245a54}
 .small{font-size:12px;color:var(--muted);line-height:1.55}
-.status{display:inline-block;background:#ffedd5;color:#9a3412;border-radius:20px;padding:6px 10px;font-weight:bold;font-size:13px}
+.status{display:inline-block;background:#d9f4ec;color:#0f766e;border-radius:20px;padding:6px 10px;font-weight:bold;font-size:13px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-a{color:#b91c1c;overflow-wrap:anywhere}
+a{color:#0f766e;overflow-wrap:anywhere}
 .menu-photo{width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px}
-.hero-card{position:relative;overflow:hidden;text-align:center!important;background:linear-gradient(135deg,#7f1d1d,#b91c1c 58%,#f97316)!important;color:white;border:0;border-radius:22px;padding:25px 18px;box-shadow:0 9px 22px #991b1b30}
-.hero-card h2{color:#fff7ed;font-size:26px;margin:5px 0 9px}
-.hero-card p{color:#ffedd5;line-height:1.55}
-.hero-card .btn{background:#fbbf24;color:#7f1d1d;box-shadow:none;font-size:15px;padding:13px 20px}
+.hero-card{position:relative;overflow:hidden;text-align:center!important;background:linear-gradient(135deg,#083f3e,#0f766e 58%,#fb7185)!important;color:white;border:0;border-radius:22px;padding:25px 18px;box-shadow:0 9px 22px #115e5930}
+.hero-card h2{color:#effaf6;font-size:26px;margin:5px 0 9px}
+.hero-card p{color:#d9f4ec;line-height:1.55}
+.hero-card .btn{background:#f4c95d;color:#083f3e;box-shadow:none;font-size:15px;padding:13px 20px}
 .feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.feature{background:#fff;border:1px solid #fed7aa;border-radius:14px;text-align:center;padding:12px 5px;font-size:12px;font-weight:bold;color:#9a3412}
+.feature{background:#ffffff;border:1px solid #c8e8df;border-radius:14px;text-align:center;padding:12px 5px;font-size:12px;font-weight:bold;color:#0f766e}
 .feature b{display:block;font-size:23px;margin-bottom:5px}
-.section-kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#ea580c;font-weight:900}
-footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;margin-top:18px}
+.section-kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#fb7185;font-weight:900}
+footer{background:#083f3e;color:#d9f4ec!important;border-radius:22px 22px 0 0;margin-top:18px}
 @media(max-width:380px){.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.menu .card{padding:10px}.item-name{font-size:14px}.row{grid-template-columns:1fr}nav button{font-size:12px;padding:9px 11px}.feature{font-size:10px}}
 @media(min-width:650px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
@@ -86,7 +86,7 @@ footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;ma
 <main>
 <section id="home" class="page active">
 <div class="card hero-card">
-<div class="section-kicker" style="color:#fed7aa">A LITTLE SPICE • A LOT OF HAPPINESS</div>
+<div class="section-kicker" style="color:#c8e8df">A LITTLE SPICE • A LOT OF HAPPINESS</div>
 <h2>Shree Chaat Corner</h2>
 <p>Craving something chatpata, crispy or comforting? Find your favourites at Shree Chaat Corner.</p>
 <button class="btn" onclick="showPage('menuPage')">🍽️ Explore Our Menu</button>
@@ -116,7 +116,7 @@ footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;ma
 <label for="distance">Distance from shop (km) *</label><input id="distance" type="number" min="0" step="0.1" value="1" oninput="renderCart()"><p class="small">Delivery charge: ₹10 per km. Enter the distance manually.</p>
 </div>
 <label for="notes">Order Notes (optional)</label><textarea id="notes" placeholder="Special instructions"></textarea>
-<div class="checkout-total"><p>Items: ₹<span id="grandTotalSummary">0</span></p><p>Parcel / Packing: ₹<span id="packingCharge">0</span></p><h3>Total: ₹<span id="finalTotal">0</span></h3><p class="small" style="color:#ffedd5">Store pickup only • Any applicable parcel charge is shown above</p></div>
+<div class="checkout-total"><p>Items: ₹<span id="grandTotalSummary">0</span></p><p>Parcel / Packing: ₹<span id="packingCharge">0</span></p><h3>Total: ₹<span id="finalTotal">0</span></h3><p class="small" style="color:#d9f4ec">Store pickup only • Any applicable parcel charge is shown above</p></div>
 <button class="btn green" style="width:100%" onclick="placeOrder()">Place Order on WhatsApp</button>
 <p class="small">WhatsApp will open with your order details. Press Send there to send the order to the shop.</p>
 </div></section>
