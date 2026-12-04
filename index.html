@@ -14,6 +14,19 @@ header{position:relative;overflow:hidden;background:linear-gradient(135deg,#991b
 header:before,header:after{content:"✦";position:absolute;color:#fde68a;font-size:34px;opacity:.8}
 header:before{left:18px;top:18px}header:after{right:20px;bottom:18px}
 header h1{margin:4px 0;font-size:clamp(27px,6vw,39px);font-weight:900;letter-spacing:.2px;text-shadow:0 3px 0 #7f1d1d}
+header .brand-chip{display:inline-block;background:#fff2cc;color:#7f1d1d;padding:6px 13px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:1.2px;margin-bottom:8px;box-shadow:0 3px 8px #7f1d1d25}
+header .address-line{background:#7f1d1d35;border:1px solid #ffffff45;border-radius:12px;padding:8px 12px;display:inline-block}
+.btn{transition:transform .18s ease,filter .18s ease}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}.menu .card:hover{transform:translateY(-3px);box-shadow:0 10px 20px #7c2d1218}}
+.menu .card{transition:transform .18s ease,box-shadow .18s ease}
+.home-highlight{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fdba74;border-radius:18px;padding:14px;margin:12px 0;color:#7c2d12}
+.home-highlight strong{color:#991b1b}
+.menu-intro{background:#fff7ed;border:1px dashed #fb923c;border-radius:14px;padding:12px;margin:10px 0 14px;color:#9a3412;font-size:13px;line-height:1.5}
+.cart-empty{background:#fff7ed;border-radius:14px;padding:18px;text-align:center;color:#9a3412}
+.checkout-total{background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:white;border-radius:16px;padding:14px;margin:14px 0}
+.checkout-total h3,.checkout-total p{color:white;margin:6px 0}
+.nav-cart-dot{display:inline-block;background:#fbbf24;color:#7f1d1d;border-radius:20px;padding:1px 6px;margin-left:3px;font-size:11px}
 header p{margin:8px auto;font-size:13px;line-height:1.5;max-width:520px}
 header p:nth-of-type(1){color:#ffedb0;font-weight:bold;font-size:15px}
 nav{display:flex;gap:7px;padding:10px 9px;background:#fffdf8;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #7f1d1d18;overflow-x:auto}
@@ -56,7 +69,7 @@ footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;ma
 </head>
 <body>
 <header>
-<h1>🥗 Shree Chaat Corner</h1>
+<div class="brand-chip">TASTE • HAPPINESS • TOGETHER</div>\n<h1>🥗 Shree Chaat Corner</h1>
 <p>Good Food • Good Mood ❤️</p>
 <p>No.10, 12th St, Saraswathi Nagar, Ambedkar Nagar,<br>Tirvottiyur, Chennai 600019</p>
 </header>
@@ -72,9 +85,9 @@ footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;ma
 <main>
 <section id="home" class="page active">
 <div class="card hero-card">
-<div class="section-kicker" style="color:#fed7aa">WELCOME • FRESHLY SERVED</div>
+<div class="section-kicker" style="color:#fed7aa">A LITTLE SPICE • A LOT OF HAPPINESS</div>
 <h2>Shree Chaat Corner</h2>
-<p>Chatpata chaat, crispy snacks, tasty sandwiches & filling parathas — made to make your day delicious!</p>
+<p>Craving something chatpata, crispy or comforting? Find your favourites at Shree Chaat Corner.</p>
 <button class="btn" onclick="showPage('menuPage')">🍽️ Explore Our Menu</button>
 </div>
 <div class="feature-strip">
@@ -87,12 +100,12 @@ footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;ma
 <div class="panel"><h3>📍 Visit Our Store</h3><p>No.10, 12th St, Saraswathi Nagar, Ambedkar Nagar, Tirvottiyur, Chennai 600019</p><p class="small">Online Order • Store Pickup Only</p><a href="https://wa.me/918428656328" target="_blank" rel="noopener">WhatsApp: 8428656328</a></div>
 </section>
 <section id="menuPage" class="page">
-<h2>🍽️ Our Menu</h2><p class="small">Menu and availability are synced from Shree Chaat Corner.</p>
+<h2>🍽️ Find Your Favourite</h2><p class="small">A little crunch, a little spice, and lots of flavour.</p><div class="menu-intro">🌶️ <b>Made for your cravings!</b> Browse the menu, choose your favourites and add them to your cart. Menu availability is updated by the shop.</div>
 <div id="menuSyncStatus" class="small">Loading menu…</div><label for="menuSearch">Search menu</label><input id="menuSearch" type="search" placeholder="Search your favourite item…" oninput="renderMenu()"><label for="menuCategory">Filter by category</label><select id="menuCategory" onchange="renderMenu()"><option value="All">All items</option><option value="Chaat">Chaat</option><option value="Snacks">Snacks</option><option value="Sandwiches">Sandwiches</option><option value="Dinner">Meals & Paratha</option><option value="Drinks">Cool Drinks & Water</option><option value="Other">Other</option></select><div id="menu" class="menu"></div>
 </section>
 <section id="cartPage" class="page">
 <h2>🛒 Checkout</h2><div class="panel">
-<div id="cart">Cart is empty.</div><h3>Items total: ₹<span id="grand">0</span></h3>
+<div id="cart" class="cart-empty">🛍️ Your cart is waiting for something delicious!<br><span class="small">Add your favourite items from the menu.</span></div><h3>Items total: ₹<span id="grand">0</span></h3>
 <label for="customer">Your Name *</label><input id="customer" placeholder="Enter your name" autocomplete="name">
 <label for="phone">Mobile Number *</label><input id="phone" type="tel" inputmode="tel" placeholder="10-digit mobile number">
 <label for="orderType">Order Type</label><select id="orderType"><option value="Store Pickup">Store Pickup Only</option></select><p class="small">Online orders are for store pickup only. Home delivery is not available.</p>
@@ -102,7 +115,7 @@ footer{background:#7f1d1d;color:#ffedd5!important;border-radius:22px 22px 0 0;ma
 <label for="distance">Distance from shop (km) *</label><input id="distance" type="number" min="0" step="0.1" value="1" oninput="renderCart()"><p class="small">Delivery charge: ₹10 per km. Enter the distance manually.</p>
 </div>
 <label for="notes">Order Notes (optional)</label><textarea id="notes" placeholder="Special instructions"></textarea>
-<p>Delivery: ₹<span id="deliveryCharge">0</span></p><p>Packing: ₹<span id="packingCharge">0</span></p><h3>Total: ₹<span id="finalTotal">0</span></h3>
+<div class="checkout-total"><p>Items: ₹<span id="grandTotalSummary">0</span></p><p>Parcel / Packing: ₹<span id="packingCharge">0</span></p><h3>Total: ₹<span id="finalTotal">0</span></h3><p class="small" style="color:#ffedd5">Store pickup only • Any applicable parcel charge is shown above</p></div>
 <button class="btn green" style="width:100%" onclick="placeOrder()">Place Order on WhatsApp</button>
 <p class="small">WhatsApp will open with your order details. Press Send there to send the order to the shop.</p>
 </div></section>
@@ -210,7 +223,7 @@ window.openTracking=(btn)=>{
  if(orderId)$("trackIdInput").value=orderId;
  if(orderId)trackOrderLive();
 };
-const qtyButtons=i=>{const q=cart[i.id]||0;return q?`<button class="btn" onclick="changeQty(${i.id},-1)">−</button> ${q} <button class="btn" onclick="changeQty(${i.id},1)">+</button>`:`<button class="btn" onclick="changeQty(${i.id},1)">Add</button>`;};
+const qtyButtons=i=>{const q=cart[i.id]||0;return q?`<button class="btn" aria-label="Remove one ${escapeHtml(i.n)}" onclick="changeQty(${i.id},-1)">−</button> <b>${q}</b> <button class="btn" aria-label="Add one ${escapeHtml(i.n)}" onclick="changeQty(${i.id},1)">+</button>`:`<button class="btn" onclick="changeQty(${i.id},1)">＋ Add</button>`;};
 function categoryOf(i){if(i.category)return i.category;const n=String(i.n||"").toLowerCase();if(n.includes("puri")||n.includes("chaat"))return "Chaat";if(n.includes("drink")||n.includes("bottle"))return "Drinks";if(n.includes("sandwich"))return "Sandwiches";if(n.includes("paratha")||n.includes("sabji")||n.includes("roti"))return "Dinner";return "Snacks";}
 function renderMenu(){
  const term=($("menuSearch")?.value||"").trim().toLowerCase(),category=$("menuCategory")?.value||"All";
@@ -226,7 +239,7 @@ function calc(){
 function renderCart(){
  const chosen=items.filter(i=>cart[i.id]>0),c=calc();
  $("cart").innerHTML=chosen.length?chosen.map(i=>{const qty=cart[i.id],packing=PACKING_ITEM_IDS.includes(i.id)?qty*PACKING_PER_QTY:0;return `<p><b>${escapeHtml(i.n)} × ${qty} = ₹${money(i.p*qty)}</b>${packing?`<br><span class="small">Packing: ₹${money(packing)}</span>`:""}</p>`;}).join(""):"Cart is empty.";
- $("grand").textContent=money(c.subtotal);$("deliveryCharge").textContent=money(c.delivery);$("packingCharge").textContent=money(c.packing);$("finalTotal").textContent=money(c.total);
+ $("grand").textContent=money(c.subtotal);if($("grandTotalSummary"))$("grandTotalSummary").textContent=money(c.subtotal);$("deliveryCharge").textContent=money(c.delivery);$("packingCharge").textContent=money(c.packing);$("finalTotal").textContent=money(c.total);
 }
 window.renderCart=renderCart;
 window.changeQty=(id,delta)=>{cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderMenu();renderCart();};
